@@ -1,0 +1,200 @@
+/* Homepage journey. First the plain version (still pictures, no script needed), then the moving one. */
+
+/* --base is the line the big name sits on: level with the treetops, but always clear of the menu */
+.course {
+  position: relative;
+  --ar: 2; --tall: 94vh; --w: max(100vw, var(--tall) * var(--ar)); --left: calc(50vw - var(--w) / 2); --h: calc(var(--w) / var(--ar)); --top: max(var(--tall) - var(--h), min((var(--tall) - var(--h)) * 0.3, 0.95 * var(--tall) - 0.892 * var(--h)));
+  --size: min(10vw, 16.6vh); --base: max(var(--top) + 0.232 * var(--w) / var(--ar), 5.25rem + 0.7 * var(--size));
+}
+.view { position: relative; overflow: hidden; height: 94vh; height: 94svh; min-height: 34rem; background: #dcebf6; }
+.view img { max-width: none; }
+
+/* ---------- Still version: positions come from tools/bake_course.py ---------- */
+.view { --mx: 0.7325; --my: 0.7597; --ppm: 0.2372; --bx: 0.5; --by: 0.892; --bppm: 0.3475; --hor: 0.505; --sky: 1.4375; }
+.sky img, .tee img, .close img, .marker img, .marker-shadow, .bot, .ball { position: absolute; left: 0; top: 0; }
+.sky img, .tee img { width: var(--w); transform: translate(var(--left), var(--top)); }
+.sky img { transform: translate(var(--left), calc(var(--top) + var(--hor) * var(--w) / var(--ar) - var(--w) * var(--sky))); }
+.marker img, .marker-shadow, .ball { left: calc(var(--left) + var(--mx) * var(--w)); top: calc(var(--top) + var(--my) * var(--w) / var(--ar)); }
+.marker img { width: calc(0.486 * var(--ppm) * var(--w)); transform: translate(-50%, -68%); }
+.marker-shadow { width: calc(1.6 * var(--ppm) * var(--w)); transform: translate(-50%, -50%) scaleY(0.55); }
+.ball { left: calc(var(--left) + var(--bx) * var(--w)); top: calc(var(--top) + var(--by) * var(--w) / var(--ar)); width: calc(0.0455 * var(--bppm) * var(--w)); transform: translate(-50%, -100%); }
+.close, .bot, .plane, .view canvas, .moving, .map { display: none; }
+
+/* The name behind the treetops is a picture of the heading; the real <h1> is there for screen readers */
+.name {
+  position: absolute; left: 0; right: 0; top: calc(var(--base) - 0.834 * var(--size));
+  font-size: var(--size); line-height: 1; font-weight: 750; font-stretch: 108%; letter-spacing: -0.045em; text-align: center; white-space: nowrap; color: #0b2a17;
+}
+.title {
+  position: absolute;
+  inset: calc(var(--base) + 1.1rem) var(--gutter) auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+.title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.title p { max-width: none; font-size: clamp(1.1rem, 1.5vw, 1.5rem); font-weight: 500; text-wrap: balance; }
+.title .links { display: flex; gap: 0.75rem; }
+.title .button:not(.primary, :hover) { background: #fff; }
+
+.stop { max-width: 88rem; margin-inline: auto; padding: clamp(2rem, 5vw, 4rem) var(--gutter); }
+.note { display: grid; gap: 0.7rem; }
+.note h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.note .role { margin-top: -0.35rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.note a { justify-self: start; font-weight: 600; }
+.note .skills { color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+.note small { color: var(--muted); font-size: 0.875rem; }
+.note .still { width: min(100%, 46rem); height: auto; margin-bottom: 0.5rem; }
+/* Saves downloading these when the moving version is about to start. js/course.js adds .calm if it won't. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .course:not(.calm) .still { display: none; } }
+
+@media (max-aspect-ratio: 4/5) {
+  .course { --ar: 0.5625; --top: calc((var(--tall) - var(--h)) * 0.65); }
+  .name { display: none; }
+  .view { --mx: 0.7129; --my: 0.7127; --ppm: 0.4258; --by: 0.7867; --bppm: 0.614; --hor: 0.575; --sky: 3.3333; }
+  .title { top: 5.5rem; gap: 0.9rem; }
+  .title h1 { position: static; width: auto; height: auto; clip-path: none; white-space: normal; font-size: clamp(2.9rem, 17vw, 8rem); font-weight: 750; line-height: 0.92; letter-spacing: -0.045em; color: #0b2a17; }
+}
+
+/* ---------- Moving version (js/course.js adds .live) ---------- */
+.journey { scroll-behavior: auto; }        /* menu links jump instead of racing through the whole hole */
+.course.live { --tall: 100vh; }
+@supports (height: 1lvh) { .course.live { --tall: 100lvh; } }
+.live .view { position: fixed; inset: 0; height: 100vh; height: 100lvh; min-height: 0; }
+.live .view img, .live .view canvas { transform-origin: 0 0; will-change: transform; }
+.live .sky img, .live .tee img, .live .marker img, .live .marker-shadow { left: 0; top: 0; }
+.live .close, .live .bot, .live .plane, .live .view canvas { display: block; }
+.live .ball { display: none; }
+.live canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .view .plane { position: absolute; left: 0; top: 16vh; width: 32vw; transform-origin: 50% 50%; }
+
+/* White page slides up over the end of the journey, edge to edge */
+.journey #projects { position: relative; z-index: 2; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); scroll-margin-top: -1.75rem; }
+
+/* Section heights add up to LENGTH in js/course.js */
+.live .title { position: relative; inset: auto; height: 125vh; height: 125svh; padding: calc(var(--base) + 1.1rem) var(--gutter) 0; }
+.live .stop { position: relative; z-index: 1; max-width: none; margin: 0; padding: 0; pointer-events: none; }
+.live #battlebot { height: 135vh; height: 135svh; }
+.live { padding-bottom: 115vh; padding-bottom: 115svh; }
+.live #drive { height: 160vh; height: 160svh; margin-top: 165vh; margin-top: 165svh; }
+.live #fairway { height: 350vh; height: 350svh; margin-top: 100vh; margin-top: 100svh; }
+.live #approach { height: 235vh; height: 235svh; margin-top: 250vh; margin-top: 250svh; }
+.live #green { height: 180vh; height: 180svh; margin-top: 170vh; margin-top: 170svh; }
+.live #scorecard { height: 200vh; height: 200svh; margin-top: 225vh; margin-top: 225svh; }
+.live .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.live .note {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(1.25rem, 9svh, 6rem);
+  width: min(23rem, 100vw - 2 * var(--gutter));
+  padding: 1.5rem 1.6rem;
+  border-radius: 6px;
+  background: #fff;
+  pointer-events: auto;
+}
+.live .still { display: none; }
+.live .moving { display: inline; }
+
+/* The weapons lie on the robot picture; js/course.js sizes and moves them with it */
+.live .view .weapons { right: auto; bottom: auto; }
+.halt { padding: 0.35rem 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+/* The scorecard. js/scorecard.js sizes and moves every piece; the back is a plain list of links. */
+.card3d { display: none; }
+.live .card3d { display: block; position: fixed; inset: 0; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; visibility: hidden; }
+.card3d > * { position: absolute; left: 0; top: 0; }
+.card3d .veil { inset: 0; background: #070d09; opacity: 0; }
+.card3d .clip { width: 120px; height: 44px; border-radius: 8px; background: linear-gradient(#6d7472, #2b2f2e 45%, #171a19); box-shadow: 0 5px 8px #0007; transform-origin: 0 0; }
+.card3d :is(.half, .cover, .sheet, .rear) { background: #fff; border-radius: 4px; box-shadow: 0 1.2rem 3.5rem #0007; }
+.card3d .half { overflow: hidden; transform-origin: 0 50%; }
+.card3d .half img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; }
+.card3d .right { border-radius: 0 4px 4px 0; }
+.card3d .right img { right: 0; }
+.card3d .left { border-radius: 4px 0 0 4px; transform-origin: 100% 50%; clip-path: inset(-6rem 0 -6rem -6rem); }
+.card3d :is(.left, .cover) i { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; }
+.card3d .cover { padding: 0.9em; background: #f6f1e4; color: #174a33; font-family: Georgia, "Times New Roman", serif; text-align: center; transform-origin: 0 50%; }
+.cover > div { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 1.6em 0.6em 1.3em; border: 0.16em solid; outline: 0.05em solid; outline-offset: -0.5em; }
+.cover svg { width: 9.4em; }
+.cover b { margin-top: 0.62em; font-size: 2.5em; font-weight: 400; line-height: 1.12; letter-spacing: 0.05em; text-transform: uppercase; }
+.cover span { margin-top: 0.95em; padding: 0.55em 0.9em; border-block: 0.06em solid; font-size: 1.3em; line-height: 1; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; }
+.cover small { margin-top: auto; font-size: 0.98em; line-height: 1.5; letter-spacing: 0.04em; }
+.card3d .sheet { overflow: hidden; }
+.card3d .layer { position: absolute; inset: 0; overflow: hidden; background: #fff; border-radius: inherit; }
+.card3d .layer img { width: 100%; height: 100%; max-width: none; transform-origin: 0 0; transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
+.card3d .layer span { position: absolute; right: 1.1em; bottom: 1.1em; padding: 0.35em 0.75em; border-radius: 3px; background: var(--ink); color: #fff; font-size: clamp(0.8125rem, 1.1vw, 1rem); font-weight: 600; line-height: 1.4; }
+.card3d .red span { left: 1.1em; right: auto; background: #b83a14; }
+.card3d .edge { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: #b83a14; }
+.card3d .edge::after { content: "↔"; position: absolute; top: 50%; left: 1px; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #b83a14; color: #fff; font-size: 1.375rem; line-height: 2.75rem; text-align: center; transform: translate(-50%, -50%); }
+.card3d .sheet:has(:focus-visible) .edge::after { outline: 3px solid var(--blue); outline-offset: 3px; }
+.card3d input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; pointer-events: auto; }
+/* The back is a real scorecard: stage, dates where par goes, project where the score goes */
+.card3d .rear { --line: #174a3366; padding: clamp(0.8rem, 1.8vw, 1.5rem); background: #f6f1e4; color: #174a33; font-family: Georgia, "Times New Roman", serif; pointer-events: auto; }
+.rear p { display: flex; justify-content: space-between; align-items: baseline; max-width: none; margin: 0; padding: 0.1rem 0.2rem 0.8rem; font-size: clamp(1.0625rem, 1.7vw, 1.5rem); line-height: 1.2; }
+.rear p b { font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; }
+.rear p span { font-size: 0.72em; letter-spacing: 0.18em; text-transform: uppercase; }
+.rear .grid { display: grid; grid-template-columns: 5.5rem 1fr; border: 2px solid; }
+.rear ol { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; }
+.rear li { border-left: 1px solid var(--line); }
+.rear :is(.key, a) { display: grid; grid-template-rows: 2.75rem clamp(3.4rem, 10vh, 4.75rem) clamp(4.75rem, 18vh, 8rem); height: 100%; color: inherit; text-decoration: none; }
+.rear :is(.key, a) > * { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; padding: 0.3rem; font-style: normal; text-align: center; }
+.rear :is(.key, a) > :first-child { background: #174a33; color: #fff; }
+.rear :is(.key, a) > :nth-child(2) { background: #174a3314; border-bottom: 1px solid var(--line); }
+.rear .key i { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.rear a i { font-size: 1.375rem; }
+.rear a em { column-gap: 0.3em; font-size: 0.9375rem; line-height: 1.35; }
+.rear a em span { white-space: nowrap; }
+.rear a b { font-size: clamp(1rem, 1.55vw, 1.3125rem); font-weight: 400; line-height: 1.25; text-decoration: underline 1px #174a3380; text-underline-offset: 0.22em; }
+.rear a:hover b { background: #174a331f; text-decoration-color: currentColor; }
+.rear a:focus-visible { outline-offset: -3px; }
+
+/* The air engine's heading and text sit straight on the darkened scene */
+.live #fairway .note { width: min(21rem, 100vw - 2 * var(--gutter)); padding: 0; gap: 0.9rem; background: none; color: #fff; }
+.live #fairway .pin { overflow: hidden; overflow: clip; }
+.live #fairway .note::before { content: ""; position: absolute; z-index: -1; inset: -5rem -9rem -8rem -8rem; background: radial-gradient(closest-side, #0a1a12d9 35%, #0a1a1200); }
+.live #fairway :is(small, .skills) { color: #cbd6cf; }
+.live #fairway :is(a, .halt) { color: #fff; }
+.live #fairway :focus-visible { outline-color: #fff; }
+
+/* The hole map: tee at the bottom, green at the top. The ball sits behind the number of the stage on screen. */
+@media (min-aspect-ratio: 4/5) and (min-width: 64rem) and (min-height: 34rem) {
+  .live .map { display: block; position: fixed; z-index: 2; right: 0.75rem; top: calc(50vh + 1.9rem); top: calc(50svh + 1.9rem); width: 52px; height: 292px; margin-top: -146px; border-radius: 6px; background: #123b28; visibility: hidden; }
+}
+.map svg { position: absolute; inset: 0; }
+.map i { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: #fff; will-change: transform; }
+.map a { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; margin: -22px; color: #fff; font-size: 0.9375rem; font-weight: 650; line-height: 44px; text-align: center; text-decoration: none; }
+.map a[aria-current] { color: #123b28; }
+.map a:nth-of-type(1) { --x: 26px; --y: 266px; }
+.map a:nth-of-type(2) { --x: 25px; --y: 222px; }
+.map a:nth-of-type(3) { --x: 21px; --y: 178px; }
+.map a:nth-of-type(4) { --x: 24px; --y: 138px; }
+.map a:nth-of-type(5) { --x: 27px; --y: 100px; }
+.map a:nth-of-type(6) { --x: 26px; --y: 26px; }
+.map span { position: absolute; right: calc(var(--x) + 30px); top: 50%; padding: 0.3rem 0.7rem; border-radius: 4px; background: #123b28; color: #fff; font-size: 0.875rem; font-weight: 500; line-height: 1.35; white-space: nowrap; transform: translateY(-50%); visibility: hidden; opacity: 0; transition: opacity 0.15s; }
+.map:is(:hover, :has(:focus-visible)) span { visibility: inherit; opacity: 1; }
+.map a:hover span { background: #fff; color: #123b28; }
+.map a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50%; }
+
+@media (max-aspect-ratio: 4/5) {
+  .live .title { padding-top: 5.5rem; }
+  .live .note { bottom: 1.25rem; padding: 1.25rem 1.35rem; }
+  .live .view .plane { top: max(15vh, 6.5rem); width: 58vw; }
+  .rear .grid { display: block; }
+  .rear ol { display: block; }
+  .rear li { border: 0; border-top: 1px solid var(--line); }
+  .rear :is(.key, a) { grid-template: auto / 3.75rem 6.5rem 1fr; height: auto; }
+  .rear .key { min-height: 2.25rem; }
+  .rear .key > :nth-child(n) { background: #174a33; color: #fff; border: 0; }
+  .rear .key i { font-size: 0.75rem; }
+  .rear a { min-height: 3.6rem; }
+  .rear a > :nth-child(2) { border: 0; border-inline: 1px solid var(--line); }
+  .rear a b { font-size: 1.125rem; }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 44rem) {
+  .title { top: 4.75rem; }
+  .live .title { padding-top: 4.75rem; }
+  .title h1 { font-size: 2.9rem; }
+  .live :is(#approach, #green, #scorecard) .note { gap: 0.5rem; padding: 1rem 1.15rem; font-size: 0.9375rem; line-height: 1.45; }
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Drawing Reviewer | Kieran Desireddi</title>
+  <meta name="description" content="A tool that uses AI to mark up engineering drawings and propose corrections, by Kieran Desireddi.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Drawing Reviewer | Kieran Desireddi">
+  <meta property="og:description" content="A tool that uses AI to mark up engineering drawings and propose corrections, by Kieran Desireddi.">
+  <meta property="og:image" content="https://kdesireddi.github.io/images/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../sketches/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/compare.css">
+  <script src="../js/site.js" defer></script>
+  <script src="../js/compare.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kieran Desireddi</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#resume">Résumé</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="project">
+    <div class="wrap">
+      <div class="project-head">
+        <h1>AI Drawing Reviewer</h1>
+        <div>
+          <p>An AI-assisted tool I built to check engineering drawings and return marked-up PDFs.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="shot whole">
+          <a class="photo" href="../images/drawing-reviewer/close-up.png"><img src="../images/drawing-reviewer/close-up.png" width="2000" height="715" alt="Close-up of a mounting plate drawing with the reviewer’s comments in red, asking for a counterbore depth, a hole location and a tolerance note"></a>
+        </div>
+        <figcaption>Part of a redlined drawing, with the reviewer’s comments in red.</figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Designed, built and tested it</dd></div>
+        <div><dt>Team</dt><dd>Personal project, working alone</dd></div>
+        <div><dt>Dates</dt><dd>Fall 2026 to present</dd></div>
+        <div><dt>Tools</dt><dd>OpenAI Codex, Claude Code</dd></div>
+      </dl>
+      <div class="project-body">
+        <nav class="toc" aria-label="On this page">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#contributions">My contributions</a></li>
+            <li><a href="#cad">Review output</a></li>
+            <li><a href="#decisions">Design decisions</a></li>
+            <li><a href="#results">Testing and results</a></li>
+          </ul>
+        </nav>
+        <div>
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>In my ME 164 class, I found that I was often checking the same things over and over on every drawing, and it took a lot of time. That gave me the idea to build a workflow that streamlines the process. The reviewer extracts features and dimensions from a drawing, then checks them against drafting and tolerancing requirements.</p>
+            <p>It takes a drawing and returns two new versions: a redlined copy with numbered comments, and a corrected copy with suggested edits.</p>
+          </section>
+          <section id="contributions">
+            <h2>My contributions</h2>
+            <ul class="contributions">
+              <li>Developed the review workflow on my own using OpenAI Codex and Claude Code, from extracting dimensions to generating the redlined PDF.</li>
+              <li>Tested it on drawings with known errors, so I could compare its comments with the mistakes I expected it to find.</li>
+              <li>Found and fixed a duplication problem that made it report one physical feature several times.</li>
+            </ul>
+          </section>
+          <section id="cad">
+            <h2>Review output</h2>
+            <figure class="compare" hidden>
+              <div class="sheets-two">
+                <img src="../images/course/sheet-original.webp" width="2400" height="1553" alt="Sample drawing of a mounting plate, in two views" loading="lazy">
+                <img class="after" src="../images/course/sheet-redline.webp" width="2400" height="1553" alt="The same drawing with the reviewer’s four comments, R1 to R4" loading="lazy">
+                <span class="before-tag" aria-hidden="true">Sample drawing</span><span class="after-tag" aria-hidden="true">After AI review</span>
+                <input type="range" min="0" max="100" value="50" aria-label="Show the reviewed copy">
+              </div>
+              <figcaption>Drag to compare the drawing with the reviewed copy. The mounting plate is a sample made for testing, not a real part.</figcaption>
+            </figure>
+            <noscript><img src="../images/course/sheet-redline.webp" alt="Sample drawing of a mounting plate with the reviewer’s four comments, R1 to R4"></noscript>
+            <p>The reviewer made four comments on this drawing:</p>
+            <ul class="contributions">
+              <li><strong>R1:</strong> the counterbore has a diameter but no depth.</li>
+              <li><strong>R2:</strong> the center hole has no vertical location.</li>
+              <li><strong>R3:</strong> there is no general tolerance note for the three-place decimals.</li>
+              <li><strong>R4:</strong> the 6.500 width is dimensioned twice.</li>
+            </ul>
+            <p><a href="../images/drawing-reviewer/redlined.pdf">Open the redlined PDF</a></p>
+            <h3 class="sub">Corrected copy</h3>
+            <figure class="corrected">
+              <div class="shot whole">
+                <a class="photo" href="../images/drawing-reviewer/corrected.webp"><img src="../images/drawing-reviewer/corrected.webp" width="2400" height="1553" alt="The mounting plate drawing with the reviewer’s suggested edits: a counterbore depth line, a tolerance note and the repeated width in parentheses" loading="lazy"></a>
+              </div>
+              <figcaption>The same drawing with the reviewer’s suggested edits.</figcaption>
+            </figure>
+            <p>The corrected copy has edits for three of the four comments:</p>
+            <ul class="contributions">
+              <li><strong>R1:</strong> added a depth line to the counterbore callout.</li>
+              <li><strong>R3:</strong> added a general tolerance note.</li>
+              <li><strong>R4:</strong> put the repeated 6.500 width in parentheses, which marks it as a reference dimension.</li>
+            </ul>
+            <p>The question marks are values the engineer still has to fill in. The hole location from R2 also still needs to be added.</p>
+            <p><a href="../images/drawing-reviewer/corrected.pdf">Open the corrected PDF</a></p>
+          </section>
+          <section id="decisions">
+            <h2>Design decisions</h2>
+            <div>
+              <div class="decision">
+                <h3>A step-by-step review</h3>
+                <dl>
+                  <dt>Approach</dt><dd>I had the reviewer go through a workflow with ten checks, in order:
+                    <ol>
+                      <li>Drawing setup and drafting standards</li>
+                      <li>Feature size completeness</li>
+                      <li>Feature location completeness</li>
+                      <li>Title block</li>
+                      <li>Revision block</li>
+                      <li>General notes</li>
+                      <li>Dimensioning conventions (dos and don’ts)</li>
+                      <li>Hole, thread, radius and chamfer callouts</li>
+                      <li>Tolerances and GD&amp;T</li>
+                      <li>Final consistency and verification</li>
+                    </ol>
+                  </dd>
+                  <dt>Output</dt><dd>The reviewer then generates a redlined PDF and, where supported, a proposed corrected PDF.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>One feature, one redline</h3>
+                <dl>
+                  <dt>Problem</dt><dd>A feature that appears in three views is still one feature. The reviewer treated each view separately and produced three redlines for the same issue.</dd>
+                  <dt>Fix</dt><dd>I added a step before the review that groups every representation of the same physical feature across the views.</dd>
+                  <dt>Outcome</dt><dd>One underlying issue now produces one annotation instead of three.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>No guessed dimensions</h3>
+                <dl>
+                  <dt>Approach</dt><dd>When something is missing, the comment asks the engineer to add or verify it instead of making up a value. R1 and R2 above are examples.</dd>
+                  <dt>Trade-off</dt><dd>Some comments point to a problem without giving a finished correction.</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+          <section id="results">
+            <h2>Testing and results</h2>
+            <p>I test the reviewer on drawings whose errors I already know. That is how I check whether a comment is correct, missing or repeated. I then created numerous NX-style mockups, like the one seen above, to test it further.</p>
+            <h3 class="sub">Current limits</h3>
+            <p>The reviewer doesn’t check values or geometry against the CAD model, and its confidence levels aren’t calibrated. The interface states both.</p>
+            <h3 class="sub">What I’d improve next</h3>
+            <p>I’d make the reviewer use AI models more efficiently and make newer models easier to plug in. I’d also work on the automatic drawing corrections, which need to be more reliable.</p>
+          </section>
+        </div>
+      </div>
+      <nav class="pager" aria-label="More projects">
+        <a href="putter.html"><span>Previous project</span>Golf Putter Design</a>
+        <a href="drawings.html"><span>Next project</span>ME 164 Coursework</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Kieran Desireddi, Mechanical Engineering, Purdue University</p>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

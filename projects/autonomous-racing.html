@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous Racing Research | Kieran Desireddi</title>
+  <meta name="description" content="Controller research for autonomous race cars with Purdue’s ARES team, with simulation work by Kieran Desireddi.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Autonomous Racing Research | Kieran Desireddi">
+  <meta property="og:description" content="Controller research for autonomous race cars with Purdue’s ARES team, with simulation work by Kieran Desireddi.">
+  <meta property="og:image" content="https://kdesireddi.github.io/images/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../sketches/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kieran Desireddi</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#resume">Résumé</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="project">
+    <div class="wrap">
+      <div class="project-head">
+        <h1>Autonomous Racing Research</h1>
+        <div>
+          <p>Developed a controller that keeps a simulated race car on its racing line, as part of Purdue’s Autonomous Racing and Engineering Systems (ARES) team.</p>
+          <p>Our team won 1st place in the undergraduate poster competition at the 2026 CCAT Global Symposium.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="shot whole">
+          <a class="photo" href="../images/autonomous-racing/poster.jpg"><img src="../images/autonomous-racing/poster.jpg" alt="Research poster titled Controller Design for Autonomous Racing Vehicle, with a strategy, planning and control framework, controller equations and a simulated comparison on the Shanghai track"></a>
+        </div>
+        <figcaption>Our team’s poster for the CCAT Global Symposium, with the authors listed at the top. Select it to open it full size.</figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Controls researcher: simulation, PID tuning and race strategy</dd></div>
+        <div><dt>Team</dt><dd>Controls subteam of ARES, a Purdue Vertically Integrated Projects team</dd></div>
+        <div><dt>Dates</dt><dd>August 2025 to May 2026</dd></div>
+        <div><dt>Tools</dt><dd>MATLAB</dd></div>
+      </dl>
+      <div class="project-body">
+        <nav class="toc" aria-label="On this page">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#contributions">My contributions</a></li>
+            <li><a href="#studies">My studies</a></li>
+            <li><a href="#team">Team research</a></li>
+            <li><a href="#awards">Awards</a></li>
+          </ul>
+        </nav>
+        <div>
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>An autonomous race car needs a controller to turn its planned racing line into steering and acceleration commands. Our subteam developed and tested controllers that balance speed, tracking accuracy, safety and smoothness.</p>
+            <p>We built a physics-based vehicle model in MATLAB and tested each controller in simulation. In spring, the research grew to include managing defensive and attacking strategies against other cars.</p>
+          </section>
+          <section id="contributions">
+            <h2>My contributions</h2>
+            <ul class="contributions">
+              <li>I compared two control approaches, PID (proportional-integral-derivative) and MPC (model predictive control).</li>
+              <li>I tested how the controller responded to different starting offsets, and tuned its parameters to improve smoothness.</li>
+              <li>I wrote a March 2026 study on defensive driving and racing-line selection.</li>
+              <li>I developed the PID section of our fall research poster and presented it to judges at Purdue’s Fall Undergraduate Research Expo.</li>
+              <li>I’m a co-author of our group’s published paper, <a href="https://doi.org/10.5281/zenodo.19905203">Controller Design for Autonomous Racing Vehicle</a>.</li>
+            </ul>
+          </section>
+          <section id="studies">
+            <h2>My studies</h2>
+            <div>
+              <div class="decision">
+                <h3>Control method: PID or MPC</h3>
+                <dl>
+                  <dt>Question</dt><dd>Which approach suits fast racing?</dd>
+                  <dt>Trade-off</dt><dd>PID reacts to the current error and is simple to run. MPC predicts ahead and accounts for steering and acceleration limits, but takes more computation.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>Recovery: starting off the line</h3>
+                <dl>
+                  <dt>Test</dt><dd>I started the car 5 m off the line and 10° off heading, then repeated the run at 10 m and 20°.</dd>
+                  <dt>Finding</dt><dd>In these cases, doubling the offset did not double the time to stabilize or the control effort.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>Strategy: defending a position</h3>
+                <dl>
+                  <dt>Approach</dt><dd>I modeled the attacking and defending cars as a series of short-term decisions.</dd>
+                  <dt>Trade-off</dt><dd>The defender weighs holding position against lost lap time, tire and energy use, safety and the rules.</dd>
+                </dl>
+              </div>
+            </div>
+            <h3 class="sub">Tuning for smoothness</h3>
+            <p>N is the derivative filter coefficient in the PID controller. A higher N filters less, so the derivative term responds faster to changes in tracking error.</p>
+            <p>I raised N from 10 to 80 and ran the same 50-second simulation. Even with a more responsive filter, the car’s response became smoother and took less control effort, with a small loss in tracking accuracy. Lower is better for all three measures.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Controller tuning results table">
+              <table class="fits">
+                <thead><tr><th scope="col">Measure</th><th scope="col">N = 10</th><th scope="col">N = 80</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><td>Jerk-like smoothness metric</td><td>2.2612</td><td>1.8415</td><td>−18.6%</td></tr>
+                  <tr><td>Control effort</td><td>0.1389</td><td>0.0639</td><td>−54.0%</td></tr>
+                  <tr><td>RMS lateral tracking error</td><td>0.9411</td><td>0.9586</td><td>+1.9%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">These figures come from one simulated scenario with a linear vehicle model and a 0.010-second time step. They are not lap times or measurements from a real car.</p>
+          </section>
+          <section id="team">
+            <h2>Team research</h2>
+            <div>
+              <div class="decision">
+                <h3>Fall 2025: vehicle model and controllers</h3>
+                <dl>
+                  <dt>Work</dt><dd>The team built the MATLAB vehicle model, tuned a PID controller as the baseline and compared it with ADRC (active disturbance rejection control).</dd>
+                  <dt>Simulated result</dt><dd>Our <a href="https://doi.org/10.5281/zenodo.19905203">group paper</a> gives lap times about 6.5% shorter than the baseline, with about 59% fewer constraint violations.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>Spring 2026: strategy and control</h3>
+                <dl>
+                  <dt>Work</dt><dd>The team linked race strategy, tactical planning and real-time control in one framework, then compared PID, LQR (linear quadratic regulator) and pure pursuit controllers in ROS on a simulated Shanghai Grand Prix track.</dd>
+                  <dt>Simulated result</dt><dd>LQR, an optimal control method, scored highest against the team’s race-strategy objective. Pure pursuit tracked the line most closely.</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+          <section id="awards">
+            <h2>Awards</h2>
+            <ul class="contributions places">
+              <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 11H6.500c0 8 3 13 10 14M34 11h7.500c0 8-3 13-10 14" fill="none" stroke="#c8971f" stroke-width="3" stroke-linecap="round"/><path d="M13 6h22v12c0 8-4.500 13-11 13S13 26 13 18z" fill="#e2b33c"/><path d="M17 9h4v10c0 3 .6 5.500 1.800 7.500C19 25 17 22 17 17z" fill="#f6dc8c"/><path d="M22 30h4v6h-4z" fill="#c8971f"/><path d="M16 36h16v6H16z" fill="#a97a12"/></svg><div><b>1st place</b>Undergraduate poster competition, 2026 CCAT Global Symposium, Ann Arbor</div></li>
+              <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h9l7 17h-8z" fill="#17573a"/><path d="M36 4h-9l-7 17h8z" fill="#2d7a52"/><circle cx="24" cy="31" r="13" fill="#98a2a8"/><circle cx="24" cy="31" r="10.500" fill="#d3d9dc"/><path d="M19.800 28.600c.2-2.700 2-4.200 4.400-4.200 2.500 0 4.300 1.500 4.300 3.800 0 1.700-.9 2.900-2.700 4.500l-2 1.800h4.800v2.700h-9v-2.300l4-3.700c1.300-1.200 1.800-1.900 1.800-2.800 0-.9-.5-1.400-1.300-1.400-.9 0-1.400.6-1.500 1.600z" fill="#5d686e"/></svg><div><b>2nd place</b>2026 Purdue ICON Student Research Conference</div></li>
+            </ul>
+            <div class="gallery">
+              <figure>
+                <div class="shot whole">
+                  <a class="photo" href="../images/autonomous-racing/team.jpg"><img src="../images/autonomous-racing/team.jpg" alt="Five team members in front of their research poster" loading="lazy"></a>
+                </div>
+                <figcaption>Our team with the fall research poster.</figcaption>
+              </figure>
+              <figure>
+                <div class="shot whole">
+                  <a class="photo" href="../images/autonomous-racing/award.jpg"><img src="../images/autonomous-racing/award.jpg" alt="Six people on a stage, with four of them holding up a glass award" loading="lazy"></a>
+                </div>
+                <figcaption>The team’s award at the CCAT Global Symposium.</figcaption>
+              </figure>
+            </div>
+            <h3 class="sub">What I learned</h3>
+            <p>The best controller isn’t always the one that responds fastest. Looking at tracking accuracy, control effort and smoothness together showed me why performance has to be judged against several goals at once. I also learned to test from varied starting conditions, and to explain findings to both technical and non-technical audiences.</p>
+          </section>
+        </div>
+      </div>
+      <nav class="pager" aria-label="More projects">
+        <a href="drawings.html"><span>Previous project</span>ME 164 Coursework</a>
+        <a href="battlebot.html"><span>Next project</span>Antweight BattleBot</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Kieran Desireddi, Mechanical Engineering, Purdue University</p>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

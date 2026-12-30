@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kieran Desireddi | Mechanical engineering portfolio</title>
+  <meta name="description" content="Product design, CAD and prototyping projects by Kieran Desireddi, a mechanical engineering student at Purdue University.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kieran Desireddi | Mechanical engineering portfolio">
+  <meta property="og:description" content="Product design, CAD and prototyping projects by Kieran Desireddi, a mechanical engineering student at Purdue University.">
+  <meta property="og:image" content="https://kdesireddi.github.io/images/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="sketches/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/course.css">
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Kieran Desireddi",
+      "description": "Mechanical engineering student at Purdue University focused on product design and manufacturing. Expected graduation May 2029, GPA 3.95.",
+      "email": "mailto:kdesired@purdue.edu",
+      "sameAs": ["https://www.linkedin.com/in/kieran-desireddi"],
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "Purdue University" },
+      "knowsAbout": ["Product design", "Manufacturing", "SolidWorks", "Siemens NX", "Onshape", "Fusion", "GD&T", "Finite element analysis", "CNC machining", "CAM", "Rapid prototyping", "Design for manufacturability", "Control systems", "MATLAB", "Python", "C"],
+      "award": ["1st place (team), undergraduate poster competition, 2026 CCAT Global Symposium", "2nd place (team), 2026 Purdue ICON Student Research Conference"]
+    }
+  }
+  </script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kieran Desireddi</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a class="all" href="#projects">View all projects</a></li>
+          <li class="about-link"><a href="index.html#about">About</a></li>
+          <li><a href="index.html#resume">Résumé</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- The journey. Pictures come from tools/bake_course.py; js/course.js moves them as the page scrolls. -->
+    <div class="course">
+      <div class="view" aria-hidden="true">
+        <picture class="sky"><source media="(max-aspect-ratio: 4/5)" srcset="images/course/sky-tall.webp"><img src="images/course/sky-wide.webp" alt=""></picture>
+        <div class="name">Kieran Desireddi</div>
+        <picture class="tee"><source media="(max-aspect-ratio: 4/5)" srcset="images/course/tee-tall.webp"><img src="images/course/tee-wide.webp" alt="" fetchpriority="high"></picture>
+        <picture class="close"><source media="(max-aspect-ratio: 4/5)" data-srcset="images/course/close-tall.webp"><img data-src="images/course/close-wide.webp" alt=""></picture>
+        <img class="marker-shadow" src="images/course/marker-shadow.webp" alt="">
+        <img class="bot" data-src="images/course/battlebot-set.webp" alt="">
+        <canvas class="weapons"></canvas>
+        <picture class="marker"><source media="(max-aspect-ratio: 4/5)" srcset="images/course/marker-tall.webp"><img src="images/course/marker-wide.webp" alt=""></picture>
+        <img class="ball" src="images/course/ball.webp" alt="">
+        <canvas class="flight"></canvas>
+        <canvas class="overlay"></canvas>
+        <canvas class="machine"></canvas>
+        <img class="plane" data-src="images/course/aircraft.webp" alt="">
+      </div>
+      <div class="title">
+        <h1>Kieran Desireddi</h1>
+        <p>Mechanical engineering student at Purdue University,<br>focused on product design and manufacturing</p>
+        <div class="links">
+          <a class="button primary" href="#resume">Résumé</a>
+          <a class="button" href="#contact">Contact</a>
+        </div>
+      </div>
+      <!-- The hole map at the right edge, on computers only. js/course.js moves the ball along it. -->
+      <nav class="map" aria-label="Stages">
+        <svg viewBox="0 0 52 292" aria-hidden="true">
+          <path d="M26 270C33 232 17 206 20 168S30 128 27 100" fill="none" stroke="#2d7145" stroke-width="31" stroke-linecap="round"/>
+          <path d="M27 88C27 66 26 52 26 32" fill="none" stroke="#c9c4b4" stroke-width="3" stroke-dasharray="5 4"/>
+          <circle cx="27" cy="100" r="20.500" fill="#3a8150"/>
+          <path d="M41 98V74" stroke="#fff" stroke-width="1.500"/><path d="M41 74l-9 4 9 4z" fill="#e0342b"/>
+        </svg>
+        <i></i>
+        <a href="#battlebot">1<span>Antweight BattleBot</span></a>
+        <a href="#drive">2<span>AIAA Design Build Fly Team</span></a>
+        <a href="#fairway">3<span>Air Engine</span></a>
+        <a href="#approach">4<span>ARCO</span></a>
+        <a href="#green">5<span>Golf Putter Design</span></a>
+        <a href="#scorecard">6<span>AI Drawing Reviewer</span></a>
+      </nav>
+      <section class="stop" id="battlebot" aria-labelledby="battlebot-title">
+        <div class="pin">
+          <div class="note">
+            <img class="still" src="images/course/battlebot.webp" width="1100" height="526" loading="lazy" alt="BattleBot with carbon fiber plates, two wheels and a weapon at each front corner">
+            <h2 id="battlebot-title">Antweight BattleBot</h2>
+            <p>Designed the carbon fiber top and bottom plates and the internal housing in SolidWorks as part of a four-person engineering team.</p>
+            <p class="skills">SolidWorks&nbsp;· CAD&nbsp;· Prototyping</p>
+            <a class="go" href="projects/battlebot.html">Explore project<span class="visually-hidden">: Antweight BattleBot</span> <span aria-hidden="true">→</span></a>
+            <small>AI-enhanced image based on our CAD model. <button type="button" class="halt moving">Pause weapons</button></small>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="drive" aria-labelledby="drive-title">
+        <div class="pin">
+          <div class="note">
+            <img class="still" src="images/course/aircraft.webp" width="1200" height="459" loading="lazy" alt="Our black and silver twin-propeller aircraft in flight">
+            <h2 id="drive-title">AIAA Design Build Fly Team</h2>
+            <p>Designed nosecone components and fuselage frames in Onshape for our competition aircraft. Our team finished 11th out of 98 teams at the AIAA Design Build Fly competition.</p>
+            <p class="skills">Onshape&nbsp;· Aircraft structures&nbsp;· Fabrication</p>
+            <a class="go" href="projects/design-build-fly.html">Explore project<span class="visually-hidden">: AIAA Design Build Fly Team</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="fairway" aria-labelledby="fairway-title">
+        <div class="pin">
+          <div class="note">
+            <img class="still" src="images/air-engine/exploded-kvd.jpg" width="1886" height="1249" loading="lazy" alt="Exploded render of the air engine: car body, brackets, cylinder, crankshafts, base plate and four flywheels">
+            <h2 id="fairway-title">Air Engine</h2>
+            <p>Modeled and documented components of a multi-part air engine in Siemens NX, including my own flywheel design. Applied assembly modeling, engineering drawings and geometric tolerancing.</p>
+            <p class="skills">Siemens NX&nbsp;· GD&amp;T&nbsp;· Mechanical assemblies</p>
+            <a class="go" href="projects/air-engine.html">Explore project<span class="visually-hidden">: Air Engine</span> <span aria-hidden="true">→</span></a>
+            <small>Class design, not built. <span class="moving">Cart shown for illustration.</span> <button type="button" class="halt moving">Pause engine</button></small>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="approach" aria-labelledby="approach-title">
+        <div class="pin">
+          <div class="note">
+            <h2 id="approach-title">ARCO</h2>
+            <p class="role">Project Manager Intern&nbsp;· Summer 2026</p>
+            <p>Coordinated subcontractors, schedule and budget on active construction sites. Completed cost estimates and quantity takeoffs for multiple restaurants, and built an AI simulator that trains future interns on past project decisions.</p>
+            <p class="skills">Project coordination&nbsp;· Cost estimating&nbsp;· Construction drawings</p>
+            <a class="go" href="resume.pdf">View résumé<span class="visually-hidden">: ARCO</span> <span aria-hidden="true">→</span></a>
+            <small class="moving">Clubhouse shown for illustration.</small>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="green" aria-labelledby="green-title">
+        <div class="pin">
+          <div class="note">
+            <img class="still" src="images/putter/putter-render.jpg" width="1624" height="995" loading="lazy" alt="Render of the full putter head in polished metal, with a tall one-piece neck and stepped back cavity">
+            <h2 id="green-title">Golf Putter Design</h2>
+            <p>Designing a blade putter with a teammate, with a focus on weight distribution, feel and manufacturability. Currently refining the design in Siemens NX before fabrication.</p>
+            <p class="skills">Siemens NX&nbsp;· Product design&nbsp;· Golf equipment</p>
+            <a class="go" href="projects/putter.html">Explore project<span class="visually-hidden">: Golf Putter Design</span> <span aria-hidden="true">→</span></a>
+            <small class="moving">Head rebuilt from our CAD. Shaft and grip are illustrative.</small>
+          </div>
+        </div>
+      </section>
+      <section class="stop" id="scorecard" aria-labelledby="scorecard-title">
+        <div class="pin">
+          <div class="note">
+            <img class="still" src="images/course/sheet-redline.webp" width="2400" height="1553" loading="lazy" alt="Sample drawing of a mounting plate with four numbered comments added by the reviewer">
+            <h2 id="scorecard-title">AI Drawing Reviewer</h2>
+            <p>Developed an AI-assisted tool that reviews engineering drawings for drafting and tolerancing errors and returns annotated feedback. Tested and refined it on mockup drawings with known errors.</p>
+            <p class="skills">AI&nbsp;· Engineering drawings&nbsp;· Automation</p>
+            <a class="go" href="projects/drawing-reviewer.html">Explore project<span class="visually-hidden">: AI Drawing Reviewer</span> <span aria-hidden="true">→</span></a>
+            <small class="moving">Drag across the drawing to review it. <button type="button" class="halt zoom">Zoom in</button></small>
+          </div>
+        </div>
+      </section>
+      <!-- The scorecard on the cart's steering wheel. js/scorecard.js opens it, marks up the drawing and turns it over. -->
+      <div class="card3d">
+        <div class="clip" aria-hidden="true"></div>
+        <div class="veil"></div>
+        <div class="half right" aria-hidden="true"><img data-src="images/course/sheet-original.webp" alt=""></div>
+        <div class="half left" aria-hidden="true"><img data-src="images/course/sheet-original.webp" alt=""><i></i></div>
+        <div class="cover" aria-hidden="true">
+          <div>
+            <svg viewBox="0 0 140 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke-width="2.6"><path d="M30 8 104 96M110 8 36 96"/><path stroke-width="5" d="M30 8 44 24.600M110 8 96 24.600"/><path fill="currentColor" d="M103 94c6 0 14 3 19 9 2 3 0 6-4 6-8 0-15-5-17-11zM37 94c-6 0-14 3-19 9-2 3 0 6 4 6 8 0 15-5 17-11z"/></g>
+              <path d="M46 26c8 0 17-2 24-7 7 5 16 7 24 7v32c0 17-10 27-24 34-14-7-24-17-24-34z" fill="#f6f1e4" stroke-width="2.6"/><path d="M51 31c7 0 13-2 19-6 6 4 12 6 19 6v27c0 14-8 22-19 28-11-6-19-14-19-28z" stroke-width="1"/>
+              <path d="M67 70V37" stroke-width="2"/><path d="M67 37l15 5.500-15 5.500z" fill="#c8322b" stroke="#c8322b" stroke-width="1"/><path d="M56 70c7-4 21-4 28 0" stroke-width="2"/>
+            </svg>
+            <b>Kieran<br>Desireddi</b>
+            <span>Score Card</span>
+            <small>Mechanical Engineering<br>Purdue University</small>
+          </div><i></i>
+        </div>
+        <div class="sheet">
+          <div class="layer"><img data-src="images/course/sheet-original.webp" alt="Sample drawing of a mounting plate, in two views"><span aria-hidden="true">Sample drawing</span></div>
+          <div class="layer red"><img data-src="images/course/sheet-redline.webp" alt="The same drawing with four comments added by the reviewer: a missing counterbore depth, a missing hole location, a missing tolerance note and a repeated width"><span aria-hidden="true">After AI review</span></div>
+          <div class="edge"></div>
+          <input type="range" min="0" max="100" value="0" aria-label="Slide to review the drawing">
+        </div>
+        <nav class="rear" aria-label="Scorecard">
+          <p><b>Kieran Desireddi</b><span>Score Card</span></p>
+          <div class="grid">
+            <div class="key" aria-hidden="true"><i>Stage</i><i>Dates</i><i>Project</i></div>
+            <ol>
+              <li><a href="projects/battlebot.html"><i>1</i><em><span>Aug 2025 –</span> <span>May 2026</span></em><b>Antweight BattleBot</b></a></li>
+              <li><a href="projects/design-build-fly.html"><i>2</i><em><span>Aug 2025 –</span> <span>May 2026</span></em><b>AIAA Design Build Fly Team</b></a></li>
+              <li><a href="projects/air-engine.html"><i>3</i><em><span>Fall 2026</span></em><b>Air Engine</b></a></li>
+              <li><a href="resume.pdf"><i>4</i><em><span>Summer</span> <span>2026</span></em><b>ARCO</b></a></li>
+              <li><a href="projects/putter.html"><i>5</i><em><span>Oct 2026 –</span> <span>present</span></em><b>Golf Putter Design</b></a></li>
+              <li><a href="projects/drawing-reviewer.html"><i>6</i><em><span>Fall 2026 –</span> <span>present</span></em><b>AI Drawing Reviewer</b></a></li>
+            </ol>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <script src="js/flight.js"></script>
+    <script src="js/course.js"></script>
+
+    <section id="projects" class="wrap">
+      <h2 class="visually-hidden">Projects</h2>
+      <div class="cards">
+        <!-- BattleBot -->
+        <article class="card">
+          <div class="shot">
+            <img loading="lazy" class="photo" src="images/cards/battlebot.webp" alt="Render of the BattleBot with carbon fiber plates, two wheels and a weapon at each front corner">
+          </div>
+          <h3><a href="projects/battlebot.html">Antweight BattleBot</a></h3>
+          <p>A two-wheeled antweight combat robot. I designed its carbon fiber plates and internal housing.</p>
+          <p class="outcome">Team competed at Purdue’s Railside Rumble and UIUC’s Design, Print, Destroy</p>
+        </article>
+        <!-- Air engine -->
+        <article class="card">
+          <div class="shot">
+            <img loading="lazy" class="photo focus-exploded" src="images/cards/air-engine.webp" alt="Exploded render of the car body, brackets, cylinder, crankshafts, valve parts, base plate and four spoked flywheels">
+          </div>
+          <h3><a href="projects/air-engine.html">Air Engine</a></h3>
+          <p>A horizontal air engine inside a Porsche-inspired car body.</p>
+          <p class="outcome">Class design project in Siemens NX, not built</p>
+        </article>
+        <!-- Design Build Fly -->
+        <article class="card">
+          <div class="shot">
+            <img loading="lazy" class="photo" src="images/cards/design-build-fly.webp" alt="Black and silver twin-propeller aircraft in flight">
+          </div>
+          <h3><a href="projects/design-build-fly.html">AIAA Design Build Fly Team</a></h3>
+          <p>A Purdue team’s twin-propeller aircraft. I designed its wooden nosecone and spar-support frames.</p>
+          <p class="outcome">Team finished 11th overall at the 2026 AIAA competition, from 175 initial entries</p>
+        </article>
+        <!-- Golf putter design -->
+        <article class="card">
+          <div class="shot">
+            <img loading="lazy" class="photo" src="images/cards/putter.webp" alt="Render of the full putter head in polished metal">
+          </div>
+          <h3><a href="projects/putter.html">Golf Putter Design</a></h3>
+          <p>A blade-style putter I’m designing with a teammate. We’re each making one.</p>
+          <p class="outcome">In progress: CAD modeled, manufacturing planned for spring 2027</p>
+        </article>
+        <!-- AI engineering drawing reviewer -->
+        <article class="card">
+          <div class="shot zoomed-out">
+            <img loading="lazy" class="photo" src="images/cards/drawing-reviewer.webp" alt="Engineering drawing with four AI review comments">
+          </div>
+          <h3><a href="projects/drawing-reviewer.html">AI Drawing Reviewer</a></h3>
+          <p>My AI-assisted tool for checking drawings and returning marked-up PDFs.</p>
+          <p class="outcome">Working prototype, tested on drawings with known errors</p>
+        </article>
+        <!-- ME 164 coursework -->
+        <article class="card">
+          <div class="shot zoomed-out">
+            <img loading="lazy" class="photo" src="images/cards/coursework.webp" alt="Assembly drawing of a handle and five interchangeable hammer heads">
+          </div>
+          <h3><a href="projects/drawings.html">ME 164 Coursework</a></h3>
+          <p>CAD models and engineering drawings from my homework and labs.</p>
+          <p class="outcome">Assemblies, tolerances and section views in Siemens NX</p>
+        </article>
+        <!-- Autonomous racing research: across the full width -->
+        <article class="card across">
+          <div class="shot">
+            <img loading="lazy" class="photo" src="images/cards/autonomous-racing.webp" alt="Research poster titled Controller Design for Autonomous Racing Vehicle">
+          </div>
+          <div>
+            <h3><a href="projects/autonomous-racing.html">Autonomous Racing Research</a></h3>
+            <p>Developed a controller that keeps a simulated race car on its racing line. I compared control methods, ran simulations and tuned for smoother steering.</p>
+            <p class="outcome">Team won 1st place in the undergraduate poster competition at the 2026 CCAT Global Symposium</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="wrap about">
+      <div class="shot">
+        <img class="photo" src="images/about/portrait.jpg" alt="Portrait of Kieran Desireddi" loading="lazy">
+      </div>
+      <div>
+        <h2>About</h2>
+        <p>I’m a sophomore studying mechanical engineering at Purdue University, originally from Austin, Texas. I’m particularly interested in product design, manufacturing, and understanding how to weigh the different factors that go into making an informed engineering decision. At Purdue, I’ve applied what I’ve learned in the classroom to projects involving robotics, aircraft structures, autonomous vehicle controls, and golf equipment.</p>
+        <p>Sports have always been a big part of my life. I played competitive tennis throughout high school, ranking among the top 350 junior players nationally in my graduating class, and now compete on Purdue’s club tennis travel team. Outside of engineering, you’ll usually find me on a golf course, snowboarding, or watching the San Antonio Spurs.</p>
+        <p>One of my favorite things about engineering is getting to work on products I’m genuinely interested in. My current golf putter project brings together my passion for sports, mechanical design, manufacturing, and performance testing. I’m excited to continue learning and applying engineering throughout my life.</p>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>Purdue University, B.S. in Mechanical Engineering</dd><dd>Expected May 2029, GPA 3.95</dd></div>
+          <div><dt>Design and analysis</dt><dd>SolidWorks, Siemens NX, Onshape, Fusion, GD&amp;T, FEA, MATLAB, Python, C</dd></div>
+          <div><dt>Prototyping and manufacturing</dt><dd>Design for manufacturability, rapid prototyping, CNC machining, CAM, fabrication</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="resume" class="resume">
+      <div class="wrap">
+        <div>
+          <h2>Résumé</h2>
+          <p>My education, experience and skills in one PDF.</p>
+        </div>
+        <a class="button primary" href="resume.pdf">Open résumé (PDF)</a>
+      </div>
+    </section>
+    <section id="contact" class="wrap contact">
+      <h2>Contact</h2>
+      <dl class="facts">
+        <div><dt>Email</dt><dd><a href="mailto:kdesired@purdue.edu">kdesired@purdue.edu</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kieran-desireddi">linkedin.com/in/kieran-desireddi</a></dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Kieran Desireddi, Mechanical Engineering, Purdue University</p>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

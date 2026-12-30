@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golf Putter Design | Kieran Desireddi</title>
+  <meta name="description" content="A blade-style golf putter with a separate head and hosel, designed in Siemens NX by Kieran Desireddi and a teammate. In progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Golf Putter Design | Kieran Desireddi">
+  <meta property="og:description" content="A blade-style golf putter with a separate head and hosel, designed in Siemens NX by Kieran Desireddi and a teammate. In progress.">
+  <meta property="og:image" content="https://kdesireddi.github.io/images/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../sketches/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kieran Desireddi</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#resume">Résumé</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="project">
+    <div class="wrap">
+      <div class="project-head">
+        <h1>Golf Putter Design</h1>
+        <div>
+          <p>A blade-style putter designed from scratch, with the hosel and head as separate parts to cut manufacturing cost.</p>
+          <p>In the design stage in Siemens NX. My teammate and I will each make one, with manufacturing planned for spring 2027.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="shot hero">
+          <a class="photo" href="../images/putter/putter-render.jpg"><img class="focus-putter" src="../images/putter/putter-render.jpg" alt="Render of the full putter head in polished metal, with a tall one-piece neck, angled shaft socket and stepped back cavity"></a>
+        </div>
+        <figcaption>Render of an earlier version, with the hosel and head as one piece. They’re now separate parts. The metal finish is illustrative; no putter has been machined yet.</figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>My role</dt><dd>Co-designer</dd></div>
+        <div><dt>Team</dt><dd>Two people, personal project</dd></div>
+        <div><dt>Dates</dt><dd>October 2026 to present</dd></div>
+        <div><dt>Tools</dt><dd>Siemens NX</dd></div>
+      </dl>
+      <div class="project-body">
+        <nav class="toc" aria-label="On this page">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#contributions">My contributions</a></li>
+            <li><a href="#cad">CAD and sketches</a></li>
+            <li><a href="#decisions">Design decisions</a></li>
+            <li><a href="#results">Targets and results</a></li>
+            <li><a href="#next">Next steps</a></li>
+          </ul>
+        </nav>
+        <div>
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>A teammate and I set out to design a blade-style golf putter from scratch. We’re working toward a CNC-machinable head that balances a familiar shape, controlled mass distribution and a practical shaft connection.</p>
+            <p>We studied existing putters, set initial performance targets and turned them into a concept for a cavity-backed blade. Our first full NX model had the hosel and head as one piece. We’ve since split them into separate parts to cut manufacturing cost, and we’ve bought a shaft to design around. We’re each making one putter, with manufacturing planned for spring 2027.</p>
+          </section>
+          <section id="contributions">
+            <h2>My contributions</h2>
+            <ul class="contributions">
+              <li>I worked on the Siemens NX model of the head, including the back cavity, neck and shaft bore.</li>
+              <li>I helped decide to split the hosel and head into separate parts, which cuts manufacturing cost.</li>
+              <li>My teammate and I developed the concept together, weighing head mass, loft, lie, toe hang and manufacturability.</li>
+              <li>We’ve already 3D-printed prototypes to evaluate the fit with the Odyssey Double Bend shaft we bought.</li>
+            </ul>
+          </section>
+          <section id="cad">
+            <h2>CAD and sketches</h2>
+            <div class="gallery">
+            <figure>
+              <div class="shot whole">
+                <a class="photo" href="../images/putter/putter-nx-full-head.png"><img src="../images/putter/putter-nx-full-head.png" alt="NX model of the full putter head from behind, showing the neck, shaft socket, back cavity and curved sole" loading="lazy"></a>
+              </div>
+              <figcaption>NX model of the earlier one-piece version, seen from the back.</figcaption>
+            </figure>
+            <figure>
+              <div class="shot whole">
+                <a class="photo" href="../images/putter/reference-putter-pencil-sketch.png"><img src="../images/putter/reference-putter-pencil-sketch.png" width="640" height="308" alt="Pencil sketch on grid paper of an existing blade putter, with PING written on the shaft" loading="lazy"></a>
+              </div>
+              <figcaption>Reference sketch of an existing putter, a PING. This is not our design.</figcaption>
+            </figure>
+            </div>
+          </section>
+          <section id="decisions">
+            <h2>Design decisions</h2>
+            <div>
+              <div class="decision">
+                <h3>Head shape: blade</h3>
+                <dl>
+                  <dt>Options</dt><dd>Blade or mallet</dd>
+                  <dt>Choice and reason</dt><dd>We chose a cavity-backed blade. Its simpler profile is more practical for a first machining project.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>Hosel: separate from the head</h3>
+                <dl>
+                  <dt>Options</dt><dd>A separate neck fastened to the head, or a neck and head cut as one part</dd>
+                  <dt>Choice and reason</dt><dd>We first modeled one continuous part, which avoids a joint but needs taller starting stock and more material machined away. We changed to separate parts to cut manufacturing cost. The trade-off is a joint between them that has to hold the loft and lie angles.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>Shaft connection: internal bore</h3>
+                <dl>
+                  <dt>Approach</dt><dd>The shaft fits inside a bore in the hosel. An early fit concept used a nominal 0.370-inch shaft tip with clearance for bonding.</dd>
+                  <dt>Still open</dt><dd>In December 2026 we bought an Odyssey Double Bend right-handed shaft (110 g nominal). Its real dimensions will set the final bore size and insertion depth. We also need to check how its bend and installed rotation work with the hosel, because they affect the final lie and offset.</dd>
+                </dl>
+              </div>
+              <div class="decision">
+                <h3>Head material: 303 stainless steel preferred, not final</h3>
+                <dl>
+                  <dt>Options</dt><dd>Steel, or aluminum with steel inserts</dd>
+                  <dt>Preferred so far</dt><dd>We’re evaluating 303 stainless steel for its machinability, corrosion resistance and density. Steel is nearly three times as dense as aluminum, so this choice affects how much material the head can have at its target mass.</dd>
+                  <dt>Still open</dt><dd>The final choice depends on stock availability and machining feasibility.</dd>
+                </dl>
+              </div>
+            </div>
+          </section>
+          <section id="results">
+            <h2>Targets and results</h2>
+            <p>These are the values we’re designing toward. There are no measured results yet because the putters haven’t been machined.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Design targets and measured results">
+              <table class="fits">
+                <thead><tr><th scope="col">Property</th><th scope="col">Design target</th><th scope="col">Measured result</th></tr></thead>
+                <tbody>
+                  <tr><td>Head mass</td><td>330–390&nbsp;g</td><td>Not measured yet</td></tr>
+                  <tr><td>Face loft</td><td>3°</td><td>Not measured yet</td></tr>
+                  <tr><td>Lie angle, relative to the ground</td><td>70°</td><td>Not measured yet</td></tr>
+                  <tr><td>Toe hang</td><td>18–20°</td><td>Not measured yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section id="next">
+            <h2>Next steps</h2>
+            <p>The 3D-printed fit prototypes are done. Everything below is still planned, with machining and testing set for spring 2027. The material, machines and access to the facilities aren’t final yet.</p>
+            <ol class="steps">
+              <li>Finalize the separate head and hosel in Siemens NX, refining the joint tolerances, shaft fit, center of gravity and mass distribution.</li>
+              <li>Finish the engineering drawings, then develop and simulate CAM toolpaths in Fusion 360 for CNC machining at Purdue’s Bechtel Innovation Design Center.</li>
+              <li>Manufacture the head on the Haas VF-2 CNC mill, from stainless steel if that choice is confirmed, using roughing, pocket milling, contour finishing and precision face milling.</li>
+              <li>Machine the hosel separately, drill and finish the shaft bore, and evaluate 5-axis machining on the Haas UMC-500SS if angled features require it.</li>
+              <li>Inspect the machined components using Purdue’s Measurement and Metrology Studio, verifying critical dimensions, face geometry and surface roughness against the engineering drawings.</li>
+              <li>Assemble two putters and verify their loft, lie, head mass and toe hang, exploring the club-fitting resources at Birck Boilermaker Golf Complex.</li>
+              <li>Develop a repeatable putting test fixture and use high-speed video analysis to quantify initial ball speed, launch direction, roll consistency and off-center impact performance against a commercial blade putter.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+      <nav class="pager" aria-label="More projects">
+        <a href="design-build-fly.html"><span>Previous project</span>AIAA Design Build Fly Team</a>
+        <a href="drawing-reviewer.html"><span>Next project</span>AI Drawing Reviewer</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Kieran Desireddi, Mechanical Engineering, Purdue University</p>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
